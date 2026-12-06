@@ -7,31 +7,15 @@ const $ = (id) => document.getElementById(id);
 const money = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ' + CONFIG.CURRENCY;
 
 // ============================================
-// ЛОГИКА 18+
+// ЛОГИКА 18+ (БЕЗ ЗАПОМИНАНИЯ)
 // ============================================
-function checkAge() {
-  const ageStatus = localStorage.getItem('ageVerified');
-  if (ageStatus === 'yes') {
-    $('ageGate').style.display = 'none';
-    $('app').style.display = 'block';
-    initShop();
-  } else if (ageStatus === 'no') {
-    $('ageGate').style.display = 'none';
-    $('ageBlocked').style.display = 'flex';
-  } else {
-    $('ageGate').style.display = 'flex';
-  }
-}
-
 $('ageYes').onclick = () => {
-  localStorage.setItem('ageVerified', 'yes');
   $('ageGate').style.display = 'none';
   $('app').style.display = 'block';
   initShop();
 };
 
 $('ageNo').onclick = () => {
-  localStorage.setItem('ageVerified', 'no');
   $('ageGate').style.display = 'none';
   $('ageBlocked').style.display = 'flex';
 };
@@ -269,5 +253,5 @@ function bindEvents() {
   });
 }
 
-// Старт
-checkAge();
+// Старт - сразу показываем 18+
+$('ageGate').style.display = 'flex';
