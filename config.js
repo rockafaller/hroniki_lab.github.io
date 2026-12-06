@@ -1,8 +1,8 @@
 const CONFIG = {
-  SHEET_ID: '1YSVeQYkwz9SqjJqmoYqQxhwDMuYOppINMOgXHZivsEI',       // Например: '1AbCdEfGhIjK1234567890'
-  SHEET_NAME: 'Sheet1',           // Имя вкладки в таблице (Лист1 или Sheet1)
-  TELEGRAM_ADMIN: 'hronikishop', // Например: 'vanya_vape' (без @)
-  SHOP_NAME: 'VAPE SHOP',
+  SHEET_ID: '1YSVeQYkwz9SqjJqmoYqQxhwDMuYOppINMOgXHZivsEI',
+  SHEET_NAME: 'Sheet1',
+  TELEGRAM_ADMIN: 'hronikishop',
+  SHOP_NAME: 'Hroniki Lab',
   CURRENCY: '₽'
 };
 
