@@ -4,7 +4,8 @@
   --border:#262626;
   --text:#ffffff; 
   --text2:#888888;
-  --accent:#22c55e;
+  --accent:#22c55e; /* Зеленый */
+  --danger:#ff3b30; /* Красный для "Нет в наличии" */
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -78,19 +79,40 @@ body{
 
 /* ТОВАРЫ (z-index: 1 чтобы фильтр был выше) */
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 20px; position: relative; z-index: 1;}
+
 .product{
   position: relative; background:var(--card);
   border:1px solid var(--border); border-radius:16px;
   overflow:hidden; display:flex; flex-direction:column;
   animation:fadeUp .3s ease both;
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
-}
-.product:hover { 
-  border-color: rgba(34, 197, 94, 0.5); 
-  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.15);
-  transform: translateY(-2px);
+  transition: border-color 0.4s, transform 0.3s;
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* АНИМАЦИЯ ПУЛЬСАЦИИ (ДЫХАНИЯ) */
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1), 0 0 1px rgba(34, 197, 94, 0); }
+  50% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.3), 0 0 5px rgba(34, 197, 94, 0.1); }
+  100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1), 0 0 1px rgba(34, 197, 94, 0); }
+}
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1), 0 0 1px rgba(255, 59, 48, 0); }
+  50% { box-shadow: 0 0 25px rgba(255, 59, 48, 0.3), 0 0 5px rgba(255, 59, 48, 0.1); }
+  100% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1), 0 0 1px rgba(255, 59, 48, 0); }
+}
+
+/* НАВЕДЕНИЕ НА ДОСТУПНЫЙ ТОВАР */
+.product:hover:not(.out-of-stock) { 
+  border-color: rgba(34, 197, 94, 0.5); 
+  transform: translateY(-2px);
+  animation: pulseGreen 2s infinite ease-in-out;
+}
+/* НАВЕДЕНИЕ НА ТОВАР, КОТОРОГО НЕТ */
+.product.out-of-stock:hover {
+  border-color: rgba(255, 59, 48, 0.5);
+  transform: translateY(-2px);
+  animation: pulseRed 2s infinite ease-in-out;
+}
 
 .product-img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#000;}
 .product-info{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1; z-index: 2;}
@@ -100,15 +122,23 @@ body{
 /* СТАТУС НАЛИЧИЯ */
 .stock-status { font-size: 11px; font-weight: 600; margin-top: 4px; }
 .in-stock { color: var(--accent); }
-.out-stock { color: #ff3b30; }
+.out-stock { color: var(--danger); }
 
 .product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;}
-.product:hover .product-name, .product:hover .product-price { color: var(--accent); }
+
+/* Цвет текста при наведении */
+.product:hover:not(.out-of-stock) .product-name, 
+.product:hover:not(.out-of-stock) .product-price { color: var(--accent); }
+
+.product.out-of-stock:hover .product-name, 
+.product.out-of-stock:hover .product-price { color: var(--danger); }
 
 .product-price{font-size:16px;font-weight:700; transition: color 0.2s;}
 .add-btn{width:32px;height:32px;border-radius:8px;border:none;background:var(--text);color:var(--bg);font-size:20px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;}
 .add-btn:active{opacity:0.6}
-.product:hover .add-btn { background: var(--accent); color: #000; }
+
+/* Кнопка плюса при наведении */
+.product:hover:not(.out-of-stock) .add-btn { background: var(--accent); color: #000; }
 
 .add-btn:disabled {
   opacity: 0.3; cursor: not-allowed;
@@ -118,12 +148,15 @@ body{
   background: var(--border); color: var(--text2);
 }
 
+/* БЕГУЩАЯ ЛИНИЯ СНИЗУ */
 .product::after {
   content: ''; position: absolute; bottom: 0; right: 0;
-  width: 0%; height: 3px; background: var(--accent);
+  width: 0%; height: 3px; 
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 10px var(--accent); border-radius: 3px;
+  border-radius: 3px;
 }
+.product:not(.out-of-stock)::after { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.product.out-of-stock::after { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
 .product:hover::after { width: 100%; }
 
 /* ЗАГРУЗКА */
