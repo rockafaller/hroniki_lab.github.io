@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0a0a0a">
 <title>Hroniki Lab</title>
-<!-- Подключаем современные шрифты -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
@@ -40,22 +39,26 @@
 <div class="app" id="app" style="display: none;">
   <header class="header">
     <div class="brand">
-      <div class="brand-name" id="shopName">Hroniki Lab</div>
+      <div class="brand-name">Hroniki Lab</div>
       <div class="brand-sub" id="prodCount">загрузка…</div>
     </div>
   </header>
 
-  <!-- Фильтр -->
-  <div class="filter-container">
-    <button class="filter-btn" id="filterBtn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-      <span id="currentCategoryName">ВСЕ</span>
-    </button>
-    <div class="filter-dropdown" id="filterDropdown"></div>
+  <!-- Фильтр и кнопка About -->
+  <div class="filter-row">
+    <div class="filter-container">
+      <button class="filter-btn" id="filterBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span id="currentCategoryName">ВСЕ</span>
+      </button>
+      <div class="filter-dropdown" id="filterDropdown"></div>
+    </div>
+    
+    <button class="about-btn" id="aboutBtn">A</button>
   </div>
 
   <main class="products" id="products"></main>
@@ -84,6 +87,23 @@
   </div>
 
   <div class="toast" id="toast"></div>
+</div>
+
+<!-- Модальное окно About -->
+<div class="about-modal" id="aboutModal">
+  <div class="about-content">
+    <button class="about-close" id="aboutClose">✕</button>
+    <h2 class="about-title">О магазине</h2>
+    <p class="about-text">
+      Мы не занимаемся продажей никотиносодержащей продукции. Все это — лишь демонстрация.
+    </p>
+    <p class="about-text" style="margin-top: 10px; color: #fff;">
+      Предназначено ТОЛЬКО для пользователей достигших совершеннолетия (РФ).
+    </p>
+    <div class="about-credit">
+      Made by Islam Matygullin
+    </div>
+  </div>
 </div>
 
 <script src="config.js"></script>

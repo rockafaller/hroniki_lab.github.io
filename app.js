@@ -6,9 +6,7 @@ let cart = JSON.parse(localStorage.getItem('vapeCart') || '{}');
 const $ = (id) => document.getElementById(id);
 const money = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ' + CONFIG.CURRENCY;
 
-// ============================================
-// ЛОГИКА 18+ (БЕЗ ЗАПОМИНАНИЯ)
-// ============================================
+// ЛОГИКА 18+
 $('ageYes').onclick = () => {
   $('ageGate').style.display = 'none';
   $('app').style.display = 'block';
@@ -20,9 +18,7 @@ $('ageNo').onclick = () => {
   $('ageBlocked').style.display = 'flex';
 };
 
-// ============================================
 // МАГАЗИН
-// ============================================
 async function initShop() {
   tg?.ready();
   tg?.expand();
@@ -49,10 +45,10 @@ async function loadProducts() {
         flavors: String(r.c?.[3]?.v ?? '').trim(),
         image: String(r.c?.[4]?.v ?? '').trim(),
         price: Number(r.c?.[5]?.v ?? 0),
+        stock: Number(r.c?.[6]?.v ?? 0),
       }))
       .filter((p) => p.id && p.name);
 
-    $('shopName').textContent = CONFIG.SHOP_NAME;
     $('prodCount').textContent = products.length + ' товаров';
     renderCategories();
     renderProducts();
@@ -96,21 +92,33 @@ function renderProducts() {
     return;
   }
   
-  grid.innerHTML = list.map((p, i) => `
+  grid.innerHTML = list.map((p, i) => {
+    const isAvailable = p.stock > 0;
+    const stockText = isAvailable ? 'В наличии' : 'Нет в наличии';
+    const stockClass = isAvailable ? 'in-stock' : 'out-stock';
+    const disabledAttr = isAvailable ? '' : 'disabled';
+
+    return `
     <div class="product" style="animation-delay:${i * 20}ms">
       <img class="product-img" src="${p.image || PLACEHOLDER_IMG}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${escapeHtml(p.name)}">
       <div class="product-info">
         <div class="product-name">${escapeHtml(p.name)}</div>
         <div class="product-flavors">${escapeHtml(p.flavors)}</div>
+        
+        <div class="stock-status ${stockClass}">${stockText}</div>
+
         <div class="product-bottom">
           <div class="product-price">${money(p.price)}</div>
-          <button class="add-btn" data-add="${p.id}">+</button>
+          <button class="add-btn" data-add="${p.id}" ${disabledAttr}>+</button>
         </div>
       </div>
-    </div>`).join('');
+    </div>`
+  }).join('');
     
   grid.querySelectorAll('[data-add]').forEach((btn) => {
-    btn.onclick = () => addToCart(btn.dataset.add);
+    if (!btn.disabled) {
+      btn.onclick = () => addToCart(btn.dataset.add);
+    }
   });
 }
 
@@ -118,9 +126,7 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
 
-// ============================================
 // КОРЗИНА
-// ============================================
 function cartItems() {
   return Object.entries(cart)
     .map(([id, qty]) => {
@@ -234,9 +240,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
-// ============================================
 // СОБЫТИЯ
-// ============================================
 function bindEvents() {
   $('cartFab').onclick = openCart;
   $('closeCart').onclick = closeCart;
@@ -251,7 +255,22 @@ function bindEvents() {
   document.addEventListener('click', () => {
     $('filterDropdown').classList.remove('open');
   });
+
+  $('aboutBtn').onclick = (e) => {
+    e.stopPropagation();
+    $('aboutModal').classList.add('open');
+  };
+  
+  $('aboutClose').onclick = () => {
+    $('aboutModal').classList.remove('open');
+  };
+
+  $('aboutModal').onclick = (e) => {
+    if (e.target === $('aboutModal')) {
+      $('aboutModal').classList.remove('open');
+    }
+  };
 }
 
-// Старт - сразу показываем 18+
+// Старт
 $('ageGate').style.display = 'flex';

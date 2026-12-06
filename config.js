@@ -1,8 +1,8 @@
 const CONFIG = {
-  SHEET_ID: '1YSVeQYkwz9SqjJqmoYqQxhwDMuYOppINMOgXHZivsEI',
+  SHEET_ID: '1YSVeQYkwz9SqjJqmoYqQxhwDMuYOppINMOgXHZivsEI', // Твой ID
   SHEET_NAME: 'Sheet1',
   TELEGRAM_ADMIN: 'hronikishop',
-  SHOP_NAME: 'Hroniki Lab',
+  SHOP_NAME: 'Hroniki Lab', // ТЕПЕРЬ ЗДЕСЬ ПРАВИЛЬНО
   CURRENCY: '₽'
 };
 
