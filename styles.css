@@ -5,7 +5,7 @@
   --text:#ffffff; 
   --text2:#888888;
   --accent:#22c55e; /* Зеленый */
-  --danger:#ff3b30; /* Красный для "Нет в наличии" */
+  --danger:#ff3b30; /* Красный */
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -42,7 +42,7 @@ body{
 .brand-name{font-family: 'Montserrat', sans-serif; font-size:22px; font-weight: 800; letter-spacing:-0.5px}
 .brand-sub{font-size:13px;color:var(--text2);margin-top:4px;font-weight:500}
 
-/* ФИЛЬТР И ABOUT (z-index: 50 чтобы быть выше товаров) */
+/* ФИЛЬТР И ABOUT */
 .filter-row {
   display: flex;
   align-items: center;
@@ -77,34 +77,37 @@ body{
 }
 .about-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ТОВАРЫ (z-index: 1 чтобы фильтр был выше) */
+/* ТОВАРЫ */
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 20px; position: relative; z-index: 1;}
 
+/* ПЛАВНЫЙ ПЕРЕХОД ДЛЯ КАРТОЧКИ */
 .product{
   position: relative; background:var(--card);
   border:1px solid var(--border); border-radius:16px;
   overflow:hidden; display:flex; flex-direction:column;
   animation:fadeUp .3s ease both;
-  transition: border-color 0.4s, transform 0.3s;
+  /* Здесь transition для плавного появления/исчезновения тени */
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* АНИМАЦИЯ ПУЛЬСАЦИИ (ДЫХАНИЯ) */
+/* АНИМАЦИЯ ПУЛЬСАЦИИ */
 @keyframes pulseGreen {
-  0% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1), 0 0 1px rgba(34, 197, 94, 0); }
-  50% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.3), 0 0 5px rgba(34, 197, 94, 0.1); }
-  100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1), 0 0 1px rgba(34, 197, 94, 0); }
+  0% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.4); }
+  100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1); }
 }
 @keyframes pulseRed {
-  0% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1), 0 0 1px rgba(255, 59, 48, 0); }
-  50% { box-shadow: 0 0 25px rgba(255, 59, 48, 0.3), 0 0 5px rgba(255, 59, 48, 0.1); }
-  100% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1), 0 0 1px rgba(255, 59, 48, 0); }
+  0% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(255, 59, 48, 0.4); }
+  100% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1); }
 }
 
 /* НАВЕДЕНИЕ НА ДОСТУПНЫЙ ТОВАР */
 .product:hover:not(.out-of-stock) { 
   border-color: rgba(34, 197, 94, 0.5); 
   transform: translateY(-2px);
+  /* Добавляем анимацию пульсации, но только когда наведено */
   animation: pulseGreen 2s infinite ease-in-out;
 }
 /* НАВЕДЕНИЕ НА ТОВАР, КОТОРОГО НЕТ */
@@ -126,7 +129,7 @@ body{
 
 .product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;}
 
-/* Цвет текста при наведении */
+/* Текст и цвет при наведении */
 .product:hover:not(.out-of-stock) .product-name, 
 .product:hover:not(.out-of-stock) .product-price { color: var(--accent); }
 
