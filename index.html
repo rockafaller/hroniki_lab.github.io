@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111111">
+<title>Vape Shop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ЭКРАН 18+ -->
+<div class="age-gate" id="ageGate">
+  <div class="age-content">
+    <div class="age-icon">🔞</div>
+    <h1 class="age-title">Вам есть 18 лет?</h1>
+    <p class="age-sub">Продажа никотинсодержащей продукции лицам младше 18 лет запрещена.</p>
+    <div class="age-buttons">
+      <button class="age-btn yes" id="ageYes">Да, мне есть 18</button>
+      <button class="age-btn no" id="ageNo">Нет, я младше</button>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОКИРОВКА -->
+<div class="age-blocked" id="ageBlocked">
+  <div class="age-content">
+    <div class="age-icon">⛔</div>
+    <h1 class="age-title" style="color: #ff3b30;">ДОСТУП ЗАБЛОКИРОВАН</h1>
+    <p class="age-sub">Вы должны быть старше 18 лет, чтобы посещать этот магазин.</p>
+  </div>
+</div>
+
+<!-- САМ МАГАЗИН -->
+<div class="app" id="app" style="display: none;">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-name" id="shopName">VAPE SHOP</div>
+      <div class="brand-sub" id="prodCount">загрузка…</div>
+    </div>
+  </header>
+
+  <!-- Фильтр -->
+  <div class="filter-container">
+    <button class="filter-btn" id="filterBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span id="currentCategoryName">ВСЕ</span>
+    </button>
+    <div class="filter-dropdown" id="filterDropdown"></div>
+  </div>
+
+  <main class="products" id="products"></main>
+
+  <button class="cart-fab" id="cartFab">
+    <span class="fab-left">Корзина <span id="cartBadge" class="badge">0</span></span>
+    <span id="cartTotal">0 ₽</span>
+  </button>
+
+  <div class="modal-overlay" id="overlay"></div>
+
+  <div class="cart-sheet" id="cartSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2>Корзина</h2>
+      <button class="close-btn" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Итого</span>
+        <span id="cartFinal">0 ₽</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Оформить заказ</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
