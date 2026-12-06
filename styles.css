@@ -5,7 +5,7 @@
   --text:#ffffff; 
   --text2:#888888;
   --accent:#22c55e; /* Зеленый */
-  --danger:#ff3b30; /* Красный */
+  --danger:#ff3b30; /* Красный для "Нет в наличии" */
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -49,7 +49,7 @@ body{
   gap: 8px;
   padding: 0 16px 16px;
   position: relative;
-  z-index: 50; 
+  z-index: 50; /* чтобы меню было поверх карточек */
 }
 .filter-container {
   position: relative;
@@ -80,41 +80,27 @@ body{
 /* ТОВАРЫ */
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 20px; position: relative; z-index: 1;}
 
-/* ПЛАВНЫЙ ПЕРЕХОД ДЛЯ КАРТОЧКИ */
 .product{
   position: relative; background:var(--card);
   border:1px solid var(--border); border-radius:16px;
   overflow:hidden; display:flex; flex-direction:column;
   animation:fadeUp .3s ease both;
-  /* Здесь transition для плавного появления/исчезновения тени */
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* АНИМАЦИЯ ПУЛЬСАЦИИ */
-@keyframes pulseGreen {
-  0% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1); }
-  50% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.4); }
-  100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.1); }
-}
-@keyframes pulseRed {
-  0% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1); }
-  50% { box-shadow: 0 0 25px rgba(255, 59, 48, 0.4); }
-  100% { box-shadow: 0 0 10px rgba(255, 59, 48, 0.1); }
-}
-
-/* НАВЕДЕНИЕ НА ДОСТУПНЫЙ ТОВАР */
+/* НАВЕДЕНИЕ НА ДОСТУПНЫЙ ТОВАР (ЗЕЛЕНЫЙ) */
 .product:hover:not(.out-of-stock) { 
   border-color: rgba(34, 197, 94, 0.5); 
+  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.15);
   transform: translateY(-2px);
-  /* Добавляем анимацию пульсации, но только когда наведено */
-  animation: pulseGreen 2s infinite ease-in-out;
 }
-/* НАВЕДЕНИЕ НА ТОВАР, КОТОРОГО НЕТ */
+
+/* НАВЕДЕНИЕ НА ТОВАР, КОТОРОГО НЕТ (КРАСНЫЙ) */
 .product.out-of-stock:hover {
   border-color: rgba(255, 59, 48, 0.5);
+  box-shadow: 0 8px 30px rgba(255, 59, 48, 0.15);
   transform: translateY(-2px);
-  animation: pulseRed 2s infinite ease-in-out;
 }
 
 .product-img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#000;}
@@ -129,7 +115,7 @@ body{
 
 .product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;}
 
-/* Текст и цвет при наведении */
+/* Цвет текста при наведении */
 .product:hover:not(.out-of-stock) .product-name, 
 .product:hover:not(.out-of-stock) .product-price { color: var(--accent); }
 
