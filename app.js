@@ -45,7 +45,7 @@ async function loadProducts() {
         flavors: String(r.c?.[3]?.v ?? '').trim(),
         image: String(r.c?.[4]?.v ?? '').trim(),
         price: Number(r.c?.[5]?.v ?? 0),
-        stock: Number(r.c?.[6]?.v ?? 0),
+        stock: Number(r.c?.[6]?.v ?? 0), // Читаем 7-ю колонку
       }))
       .filter((p) => p.id && p.name);
 
