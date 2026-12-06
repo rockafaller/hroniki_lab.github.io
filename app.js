@@ -45,7 +45,7 @@ async function loadProducts() {
         flavors: String(r.c?.[3]?.v ?? '').trim(),
         image: String(r.c?.[4]?.v ?? '').trim(),
         price: Number(r.c?.[5]?.v ?? 0),
-        stock: Number(r.c?.[6]?.v ?? 0), // Читаем 7-ю колонку
+        stock: Number(r.c?.[6]?.v ?? 0),
       }))
       .filter((p) => p.id && p.name);
 
@@ -97,9 +97,11 @@ function renderProducts() {
     const stockText = isAvailable ? 'В наличии' : 'Нет в наличии';
     const stockClass = isAvailable ? 'in-stock' : 'out-stock';
     const disabledAttr = isAvailable ? '' : 'disabled';
+    // Добавляем класс out-of-stock для красного свечения
+    const productClass = isAvailable ? 'product' : 'product out-of-stock';
 
     return `
-    <div class="product" style="animation-delay:${i * 20}ms">
+    <div class="${productClass}" style="animation-delay:${i * 20}ms">
       <img class="product-img" src="${p.image || PLACEHOLDER_IMG}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${escapeHtml(p.name)}">
       <div class="product-info">
         <div class="product-name">${escapeHtml(p.name)}</div>
@@ -140,7 +142,17 @@ const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
 const saveCart = () => localStorage.setItem('vapeCart', JSON.stringify(cart));
 
 function addToCart(id) {
-  cart[id] = (cart[id] || 0) + 1;
+  const product = products.find((p) => String(p.id) === id);
+  const currentQty = cart[id] || 0;
+
+  // Проверка лимита склада
+  if (currentQty >= product.stock) {
+    showToast(`Максимум ${product.stock} шт. в наличии`);
+    tg?.HapticFeedback?.notificationOccurred('error');
+    return;
+  }
+
+  cart[id] = currentQty + 1;
   saveCart(); updateFab();
   tg?.HapticFeedback?.impactOccurred('light');
   showToast('Добавлено');
@@ -148,7 +160,19 @@ function addToCart(id) {
 }
 
 function changeQty(id, delta) {
-  cart[id] = (cart[id] || 0) + delta;
+  const product = products.find((p) => String(p.id) === id);
+  const currentQty = cart[id] || 0;
+
+  // Если добавляем (+)
+  if (delta > 0) {
+    if (currentQty >= product.stock) {
+      showToast(`Максимум ${product.stock} шт. в наличии`);
+      tg?.HapticFeedback?.notificationOccurred('error');
+      return;
+    }
+  }
+
+  cart[id] = currentQty + delta;
   if (cart[id] <= 0) delete cart[id];
   saveCart(); updateFab(); renderCart();
   tg?.HapticFeedback?.selectionChanged();
