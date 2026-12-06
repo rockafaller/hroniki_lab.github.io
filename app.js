@@ -6,7 +6,9 @@ let cart = JSON.parse(localStorage.getItem('vapeCart') || '{}');
 const $ = (id) => document.getElementById(id);
 const money = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ' + CONFIG.CURRENCY;
 
+// ============================================
 // ЛОГИКА 18+
+// ============================================
 $('ageYes').onclick = () => {
   $('ageGate').style.display = 'none';
   $('app').style.display = 'block';
@@ -18,7 +20,9 @@ $('ageNo').onclick = () => {
   $('ageBlocked').style.display = 'flex';
 };
 
+// ============================================
 // МАГАЗИН
+// ============================================
 async function initShop() {
   tg?.ready();
   tg?.expand();
@@ -97,7 +101,6 @@ function renderProducts() {
     const stockText = isAvailable ? 'В наличии' : 'Нет в наличии';
     const stockClass = isAvailable ? 'in-stock' : 'out-stock';
     const disabledAttr = isAvailable ? '' : 'disabled';
-    // Добавляем класс out-of-stock для красного свечения
     const productClass = isAvailable ? 'product' : 'product out-of-stock';
 
     return `
@@ -108,6 +111,8 @@ function renderProducts() {
         <div class="product-flavors">${escapeHtml(p.flavors)}</div>
         
         <div class="stock-status ${stockClass}">${stockText}</div>
+        <!-- Плашка Самовывоз -->
+        <div class="pickup-info">📦 Самовывоз: 11/27</div>
 
         <div class="product-bottom">
           <div class="product-price">${money(p.price)}</div>
@@ -128,7 +133,9 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
 
+// ============================================
 // КОРЗИНА
+// ============================================
 function cartItems() {
   return Object.entries(cart)
     .map(([id, qty]) => {
@@ -145,7 +152,6 @@ function addToCart(id) {
   const product = products.find((p) => String(p.id) === id);
   const currentQty = cart[id] || 0;
 
-  // Проверка лимита склада
   if (currentQty >= product.stock) {
     showToast(`Максимум ${product.stock} шт. в наличии`);
     tg?.HapticFeedback?.notificationOccurred('error');
@@ -163,13 +169,10 @@ function changeQty(id, delta) {
   const product = products.find((p) => String(p.id) === id);
   const currentQty = cart[id] || 0;
 
-  // Если добавляем (+)
-  if (delta > 0) {
-    if (currentQty >= product.stock) {
-      showToast(`Максимум ${product.stock} шт. в наличии`);
-      tg?.HapticFeedback?.notificationOccurred('error');
-      return;
-    }
+  if (delta > 0 && currentQty >= product.stock) {
+    showToast(`Максимум ${product.stock} шт. в наличии`);
+    tg?.HapticFeedback?.notificationOccurred('error');
+    return;
   }
 
   cart[id] = currentQty + delta;
@@ -200,6 +203,8 @@ function renderCart() {
       <div class="cart-item-info">
         <div class="cart-item-name">${escapeHtml(i.name)}</div>
         <div class="cart-item-price">${money(i.price)} × ${i.qty}</div>
+        <!-- Самовывоз в корзине -->
+        <div class="cart-pickup">📦 Самовывоз: 11/27</div>
       </div>
       <div class="qty-controls">
         <button class="qty-btn" data-qty="${i.id}" data-d="-1">−</button>
@@ -235,6 +240,7 @@ function placeOrder() {
     total += i.price * i.qty;
   });
   text += `\n💰 Итого: ${total}${CONFIG.CURRENCY}`;
+  text += `\n📦 Самовывоз: 11/27`; // Добавили в заказ
 
   const user = tg?.initDataUnsafe?.user;
   if (user) {
@@ -264,7 +270,9 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
+// ============================================
 // СОБЫТИЯ
+// ============================================
 function bindEvents() {
   $('cartFab').onclick = openCart;
   $('closeCart').onclick = closeCart;

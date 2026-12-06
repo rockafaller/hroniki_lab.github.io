@@ -242,3 +242,18 @@ body{
   margin-top: 24px; text-align: center;
   font-size: 9px; color: #444; letter-spacing: 0.5px;
 }
+/* Плашка самовывоза на карточке */
+.pickup-info {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* Плашка самовывоза в корзине */
+.cart-pickup {
+  font-size: 11px;
+  color: #22c55e; /* Зеленый, чтобы выделялось */
+  margin-top: 4px;
+  font-weight: 600;
+}
